@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Delivery Management</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+     <img src="an_watermark_image_that_should_named_as.png" alt="Logo" style="height: 40px; margin-right: 10px;">
+    Product Delivery Management System
+  </header>
+
+  <div class="container">
+    <h2 id="formTitle">Add Product</h2>
+    <form id="deliveryForm">
+      <input type="hidden" id="editIndex" value="">
+      <div class="form-group">
+        <label for="productId">Product ID</label>
+        <input type="number" id="productId" placeholder="Enter Product ID" required>
+      </div>
+      <div class="form-group">
+        <label for="productName">Product Name</label>
+        <input type="text" id="productName" placeholder="Enter Product Name" required>
+      </div>
+      <div class="form-group">
+        <label for="productCategory">Product Category</label>
+        <input type="text" id="productCategory" placeholder="Enter Product Category" required>
+      </div>
+      <div class="form-group">
+        <label for="customerName">Customer Name</label>
+        <input type="text" id="customerName" placeholder="Enter Customer Name" required>
+      </div>
+      <div class="form-group">
+        <label for="customerAddress">Customer Address</label>
+        <textarea id="customerAddress" placeholder="Enter Customer Address" required></textarea>
+      </div>
+      <div class="form-group">
+        <label for="customerMobile">Customer Mobile</label>
+        <input type="number" id="customerMobile" placeholder="Enter Customer Mobile" required>
+      </div>
+      <button type="submit" id="submitBtn">Add Product</button>
+    </form>
+  </div>
+
+  <div class="container">
+    <h2>Product List</h2>
+    <input type="text" id="searchInput" placeholder="🔎 Search by any field...">
+    <table id="deliveryTable">
+      <thead>
+        <tr>
+          <th>Product ID</th>
+          <th>Product Name</th>
+          <th>Category</th>
+          <th>Customer</th>
+          <th>Address</th>
+          <th>Mobile</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <script>
+    const form = document.getElementById('deliveryForm');
+    const tableBody = document.querySelector('#deliveryTable tbody');
+    const formTitle = document.getElementById('formTitle');
+    const submitBtn = document.getElementById('submitBtn');
+    const editIndexInput = document.getElementById('editIndex');
+    const searchInput = document.getElementById('searchInput');
+
+    form.addEventListener('submit', function(event) {
+      event.preventDefault();
+
+      const productId = document.getElementById('productId').value;
+      const productName = document.getElementById('productName').value;
+      const productCategory = document.getElementById('productCategory').value;
+      const customerName = document.getElementById('customerName').value;
+      const customerAddress = document.getElementById('customerAddress').value;
+      const customerMobile = document.getElementById('customerMobile').value;
+
+      const editIndex = editIndexInput.value;
+
+      if (editIndex === "") {
+        const row = document.createElement('tr');
+        row.innerHTML = `
+          <td>${productId}</td>
+          <td>${productName}</td>
+          <td>${productCategory}</td>
+          <td>${customerName}</td>
+          <td>${customerAddress}</td>
+          <td>${customerMobile}</td>
+          <td class="action-btns">
+            <button type="button" onclick="editRow(this)">✏️ Edit</button>
+            <button type="button" onclick="deleteRow(this)">🗑️ Delete</button>
+          </td>
+        `;
+        row.style.animation = "fadeInUp 0.6s ease";
+        tableBody.appendChild(row);
+      } else {
+        const row = tableBody.rows[editIndex];
+        row.cells[0].innerText = productId;
+        row.cells[1].innerText = productName;
+        row.cells[2].innerText = productCategory;
+        row.cells[3].innerText = customerName;
+        row.cells[4].innerText = customerAddress;
+        row.cells[5].innerText = customerMobile;
+
+        editIndexInput.value = "";
+        formTitle.innerText = "Add Product";
+        submitBtn.innerText = "Add Product";
+      }
+
+      form.reset();
+    });
+
+    function editRow(button) {
+      const row = button.parentElement.parentElement;
+      const index = row.rowIndex - 1;
+
+      document.getElementById('productId').value = row.cells[0].innerText;
+      document.getElementById('productName').value = row.cells[1].innerText;
+      document.getElementById('productCategory').value = row.cells[2].innerText;
+      document.getElementById('customerName').value = row.cells[3].innerText;
+      document.getElementById('customerAddress').value = row.cells[4].innerText;
+      document.getElementById('customerMobile').value = row.cells[5].innerText;
+
+      editIndexInput.value = index;
+      formTitle.innerText = "✏️ Edit Product";
+      submitBtn.innerText = "Update Product";
+    }
+
+    function deleteRow(button) {
+      const row = button.parentElement.parentElement;
+      row.style.transition = "all 0.4s ease";
+      row.style.opacity = "0";
+      row.style.transform = "translateX(-30px)";
+      setTimeout(() => row.remove(), 400);
+    }
+
+    searchInput.addEventListener('keyup', function() {
+      const filter = searchInput.value.toLowerCase();
+      const rows = tableBody.getElementsByTagName('tr');
+
+      for (let i = 0; i < rows.length; i++) {
+        const cells = rows[i].getElementsByTagName('td');
+        let match = false;
+        for (let j = 0; j < cells.length - 1; j++) {
+          if (cells[j].innerText.toLowerCase().includes(filter)) {
+            match = true;
+            break;
+          }
+        }
+        rows[i].style.display = match ? "" : "none";
+      }
+    });
+  </script>
+</body>
+</html>

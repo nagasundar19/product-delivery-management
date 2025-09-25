@@ -1,0 +1,176 @@
+
+  body {
+  font-family: 'Segoe UI', sans-serif;
+  margin: 0;
+    background-size: cover;
+  background-position: center;
+  color: #7a0404;
+  background-color: #000000;
+}
+
+header {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #0c0c0c;
+  color: white;
+  padding: 20px;
+  text-align: right;
+  font-size: 28px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  box-shadow: 0 4px 10px rgb(255, 0, 0);
+  animation: fadeInDown 1s ease;
+}
+header img {
+  height: 40px;
+  margin-right: 10px;
+}
+
+.container {
+  width: 80%;
+  margin: 20px auto;
+  background: rgb(255, 255, 255);
+  padding: 25px;
+  border-radius: 8px; /* Changed to 8px for consistency */
+  box-shadow: 0 4px 10px #7a0404;
+  animation: fadeInDown 1s ease;
+}
+
+h2 {
+  margin-top: 0;
+  color: #000000;
+  animation: slideInLeft 0.8s ease;
+}
+
+/* Form */
+.form-group {
+  margin-bottom: 15px;
+  animation: fadeIn 1s ease;
+}
+
+label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: bold;
+}
+
+input, textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 8px; /* Changed to 8px for consistency */
+  transition: all 0.3s ease;
+}
+
+input:focus, textarea:focus {
+  border-color: #2d89ef;
+  box-shadow: 0 0 8px rgba(45,137,239,0.5);
+  transform: scale(1.02);
+}
+
+button {
+  background: #7a0404;
+  color: rgb(254, 254, 254);
+  border: none;
+  padding: 10px 20px;
+  margin-top: 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: bold;
+}
+
+button:hover {
+  background: #1b5fa7;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+/* Table */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+  animation: fadeInUp 1s ease;
+}
+
+table, th, td {
+  border: 1px solid #000000;
+}
+
+th, td {
+  text-align: left;
+  padding: 12px;
+}
+
+th {
+  background: #7a0404;
+  color: rgb(255, 255, 255);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+th:hover {
+  background: #1b5fa7;
+}
+
+tr:nth-child(even) {
+  background: #f9f9f9;
+}
+
+tr {
+  transition: background 0.3s ease, transform 0.2s ease;
+  cursor: pointer; /* Added cursor pointer */
+}
+
+tr:hover {
+  background: #eef6ff;
+  transform: scale(1.01);
+}
+
+.action-btns button {
+  margin-right: 5px;
+  font-size: 14px;
+  padding: 6px 12px;
+  border-radius: 8px; /* Changed to 8px for consistency */
+  transition: all 0.3s ease;
+}
+
+.action-btns button:hover {
+  transform: scale(1.05);
+}
+
+/* Search box */
+#searchInput {
+  width: 100%; /* Changed to 100% width */
+  padding: 12px;
+  margin-bottom: 15px;
+  border: 1px solid #aaa;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+#searchInput:focus {
+  border-color: #2d89ef;
+  box-shadow: 0 0 8px rgba(45,137,239,0.5);
+  transform: scale(1.03);
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {opacity: 0;}
+  to {opacity: 1;}
+}
+
+@keyframes fadeInDown {
+  from {opacity: 0; transform: translateY(-20px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+
+@keyframes fadeInUp {
+  from {opacity: 0; transform: translateY(20px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+
+@keyframes slideInLeft
